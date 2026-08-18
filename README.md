@@ -42,6 +42,28 @@ Das sollte `baumer-middleware-connector-core` bauen und den Contract-Test
    `config-starter`, `persistence-conventions`, `openapi-starter` — jeweils erst dann,
    wenn das Referenz-Fachservice den jeweiligen Bedarf konkret zeigt, nicht auf Vorrat.
 
+## Veröffentlichen in der GitLab-Maven-Registry
+
+Einmalig einzurichten (siehe `settings.xml.template` für die genauen Schritte):
+
+1. In GitLab unter *Settings → Repository → Deploy tokens* einen Token mit
+   Scopes `read_package_registry` + `write_package_registry` anlegen.
+2. `settings.xml.template` nach `~/.m2/settings.xml` kopieren (bzw. dort den
+   `<server>`-Block ergänzen) und `<DEPLOY_TOKEN_NAME>`/`<DEPLOY_TOKEN_VALUE>`
+   eintragen — diese Datei bleibt lokal, nicht ins Git-Repo einchecken.
+3. In `pom.xml` unter `<distributionManagement>` `<GITLAB_HOST>` und
+   `<PROJECT_ID>` durch die echten Werte ersetzen (Projekt-ID steht auf der
+   GitLab-Projektstartseite direkt unter dem Projektnamen).
+
+Danach veröffentlicht
+
+```bash
+mvn clean deploy
+```
+
+`baumer-middleware-connector-core` in der GitLab-Maven-Registry des Projekts,
+statt es nur lokal in `~/.m2` zu installieren.
+
 ## Bezug zum Lastenheft
 
 Dieser Prototyp deckt Anforderung 3.1.1 (Connector-Abstraktion) sowie einen Teil von

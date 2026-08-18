@@ -1,0 +1,19 @@
+<!--
+    NICHT ins Repository einchecken. Diese Datei gehört nach ~/.m2/settings.xml
+    (bzw. dort mit einem vorhandenen <servers>-Block zusammengeführt werden).
+
+    Schritte in GitLab:
+    1. Projekt "middleware-basis" -> Settings -> Repository -> Deploy tokens
+    2. Neuen Deploy Token anlegen, Scope: read_package_registry + write_package_registry
+    3. Token-Name und Token-Wert unten eintragen (Passwort ist der Token-Wert,
+       NICHT euer GitLab-Passwort)
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
+    <servers>
+        <server>
+            <id>gitlab-maven</id>
+            <username>&lt;DEPLOY_TOKEN_NAME&gt;</username>
+            <password>&lt;DEPLOY_TOKEN_VALUE&gt;</password>
+        </server>
+    </servers>
+</settings>

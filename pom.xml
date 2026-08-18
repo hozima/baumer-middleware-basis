@@ -52,6 +52,24 @@
         <module>baumer-middleware-connector-core</module>
     </modules>
 
+    <!--
+        Ziel-Repository fuer "mvn deploy": die projekteigene GitLab-Maven-Registry.
+        <GITLAB_HOST> und <PROJECT_ID> ersetzen (Projekt-ID steht auf der GitLab-
+        Projektstartseite unter dem Projektnamen). Die Server-Zugangsdaten dazu
+        gehoeren NICHT hierher, sondern in die lokale ~/.m2/settings.xml (siehe
+        README), damit kein Token im Repository landet.
+    -->
+    <distributionManagement>
+        <repository>
+            <id>gitlab-maven</id>
+            <url>https://&lt;GITLAB_HOST&gt;/api/v4/projects/&lt;PROJECT_ID&gt;/packages/maven</url>
+        </repository>
+        <snapshotRepository>
+            <id>gitlab-maven</id>
+            <url>https://&lt;GITLAB_HOST&gt;/api/v4/projects/&lt;PROJECT_ID&gt;/packages/maven</url>
+        </snapshotRepository>
+    </distributionManagement>
+
     <build>
         <pluginManagement>
             <plugins>
