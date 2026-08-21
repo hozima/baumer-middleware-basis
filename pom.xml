@@ -62,11 +62,11 @@
     <distributionManagement>
         <repository>
             <id>gitlab-maven</id>
-            <url>https://&lt;GITLAB_HOST&gt;/api/v4/projects/&lt;PROJECT_ID&gt;/packages/maven</url>
+            <url>https://gitlab.com/api/v4/projects/85515132/packages/maven</url>
         </repository>
         <snapshotRepository>
             <id>gitlab-maven</id>
-            <url>https://&lt;GITLAB_HOST&gt;/api/v4/projects/&lt;PROJECT_ID&gt;/packages/maven</url>
+            <url>https://gitlab.com/api/v4/projects/85515132/packages/maven</url>
         </snapshotRepository>
     </distributionManagement>
 
@@ -79,6 +79,11 @@
                     <configuration>
                         <release>${java.version}</release>
                     </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>3.2.5</version>
                 </plugin>
             </plugins>
         </pluginManagement>
