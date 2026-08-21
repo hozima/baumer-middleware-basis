@@ -1,7 +1,5 @@
 package com.baumer.middleware.connector;
 
-import java.util.List;
-
 /**
  * Abstraktion fuer die Anbindung eines Quellsystems (z. B. ContentServ, ein CRM, ...).
  * <p>
@@ -19,12 +17,12 @@ public interface SourceConnector<T> {
      * ein Vollabzug bei jedem Aufruf ist nicht vorausgesetzt.
      *
      * @param context Umgebung/Filterkriterien fuer diesen Abruf (z. B. aktive Connector-Environment,
-     *                Zeitpunkt des letzten erfolgreichen Laufs)
-     * @return Liste der Kandidaten-Rohdatensaetze
+     *                Resume-Token des letzten erfolgreichen Laufs)
+     * @return Kandidaten-Rohdatensaetze plus Cursor fuer den naechsten Lauf
      * @throws ConnectorException wenn der Abruf fehlschlaegt (siehe {@link ConnectorException} fuer
      *                            die Unterscheidung retrybar/nicht-retrybar)
      */
-    List<T> fetchCandidates(FetchContext context) throws ConnectorException;
+    FetchResult<T> fetchCandidates(FetchContext context) throws ConnectorException;
 
     /**
      * Klassifiziert einen abgerufenen Rohdatensatz (z. B. nach Typ), bevor er

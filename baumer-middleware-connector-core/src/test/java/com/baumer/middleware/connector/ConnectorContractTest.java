@@ -19,9 +19,9 @@ class ConnectorContractTest {
     void sourceConnectorFetchesAndClassifiesCandidates() throws ConnectorException {
         SourceConnector<String> connector = new InMemorySourceConnector(List.of("topic-1", "product-2"));
 
-        List<String> candidates = connector.fetchCandidates(FetchContext.of("dev"));
+        FetchResult<String> result = connector.fetchCandidates(FetchContext.of("dev"));
 
-        assertThat(candidates).containsExactly("topic-1", "product-2");
+        assertThat(result.items()).containsExactly("topic-1", "product-2");
         assertThat(connector.classify("topic-1").category()).isEqualTo("TOPIC");
         assertThat(connector.classify("product-2").category()).isEqualTo("PRODUCT");
     }
@@ -46,8 +46,8 @@ class ConnectorContractTest {
         }
 
         @Override
-        public List<String> fetchCandidates(FetchContext context) {
-            return data;
+        public FetchResult<String> fetchCandidates(FetchContext context) {
+            return FetchResult.of(data, null);
         }
 
         @Override
